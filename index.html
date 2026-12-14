@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DoğaPark Hayvanat Bahçesi | Vahşi Yaşam ve Koruma Merkezi</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#anasayfa" class="logo">🌿 DoğaPark</a>
+      <button class="nav-toggle" id="navToggle" aria-label="Menüyü Aç">☰</button>
+      <nav class="nav-links" id="navLinks">
+        <a href="#anasayfa">Ana Sayfa</a>
+        <a href="#hayvanlar">Hayvanlar</a>
+        <a href="#bolgeler">Yaşam Alanları</a>
+        <a href="#biletler">Bilet & Saatler</a>
+        <a href="#iletisim">İletişim</a>
+      </nav>
+    </div>
+  </header>
+
+  <section id="anasayfa" class="hero">
+    <div class="container hero-content">
+      <span class="badge">Eğitim • Koruma • Keşif</span>
+      <h1>Doğanın Kalbinde Vahşi Yaşamla Tanışın</h1>
+      <p>
+        Nesli tehlike altındaki türleri koruyan, doğal yaşam alanlarına saygılı modern hayvanat bahçemizde
+        aileler, öğrenciler ve doğa tutkunları için unutulmaz bir deneyim sizi bekliyor.
+      </p>
+      <div class="hero-actions">
+        <a href="#biletler" class="btn btn-primary">Bilet Al</a>
+        <a href="#hayvanlar" class="btn btn-secondary">Türleri Keşfet</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="hayvanlar" class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2>Öne Çıkan Canlılar</h2>
+        <p>Yaşam alanına göre filtreleyerek parkımızdaki türleri inceleyebilirsiniz.</p>
+      </div>
+
+      <div class="filter-bar" id="filterBar">
+        <button class="filter-btn active" data-category="all">Tümü</button>
+        <button class="filter-btn" data-category="savana">Savana</button>
+        <button class="filter-btn" data-category="orman">Yağmur Ormanı</button>
+        <button class="filter-btn" data-category="kutup">Kutup & Su</button>
+      </div>
+
+      <div class="cards-grid" id="animalsGrid"></div>
+    </div>
+  </section>
+
+  <section id="bolgeler" class="section section-alt">
+    <div class="container">
+      <div class="section-header">
+        <h2>Doğal Yaşam Bölgeleri</h2>
+        <p>Her canlı türü için iklim ve bitki örtüsüne uygun özel alanlar tasarladık.</p>
+      </div>
+      <div class="zones-grid">
+        <article class="zone-card">
+          <h3>🌍 Afrika Savanası</h3>
+          <p>Geniş açık alanlar, akasya ağaçları ve savana ekosistemine uyumlu canlılarla dolu keşif rotası.</p>
+        </article>
+        <article class="zone-card">
+          <h3>🌴 Tropikal Yağmur Ormanı</h3>
+          <p>Yüksek nem, şelaleler ve zengin bitki örtüsü içinde renkli kuşlar, primatlar ve sürüngenler.</p>
+        </article>
+        <article class="zone-card">
+          <h3>❄️ Kutup ve Su Dünyası</h3>
+          <p>Soğuk su havuzları ve kaya platformlarında penguenler ile deniz canlılarının gözlem alanı.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="biletler" class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2>Ziyaret Saatleri ve Biletler</h2>
+        <p>Haftanın 7 günü 09:00 – 18:00 saatleri arasında açığız. (Son giriş: 17:00)</p>
+      </div>
+      <div class="tickets-grid">
+        <div class="ticket-card">
+          <h3>Öğrenci / Çocuk</h3>
+          <p class="price">₺150</p>
+          <ul>
+            <li>4–17 yaş ve geçerli öğrenci kimliği</li>
+            <li>Tüm yaşam alanlarına giriş</li>
+            <li>Eğitim panoları ve harita</li>
+          </ul>
+          <button class="btn btn-primary select-ticket" data-ticket="Öğrenci / Çocuk (₺150)">Seç</button>
+        </div>
+        <div class="ticket-card featured">
+          <span class="popular-tag">En Popüler</span>
+          <h3>Aile Paketi (4 Kişi)</h3>
+          <p class="price">₺650</p>
+          <ul>
+            <li>2 Yetişkin + 2 Çocuk/Öğrenci</li>
+            <li>Rehberli tur önceliği</li>
+            <li>Park haritası ve beslenme saatleri rehberi</li>
+          </ul>
+          <button class="btn btn-primary select-ticket" data-ticket="Aile Paketi (₺650)">Seç</button>
+        </div>
+        <div class="ticket-card">
+          <h3>Yetişkin</h3>
+          <p class="price">₺250</p>
+          <ul>
+            <li>18 yaş ve üzeri bireysel bilet</li>
+            <li>Tüm yaşam alanlarına giriş</li>
+            <li>Koruma projelerine doğrudan katkı</li>
+          </ul>
+          <button class="btn btn-primary select-ticket" data-ticket="Yetişkin (₺250)">Seç</button>
+        </div>
+      </div>
+
+      <div class="booking-box" id="bookingBox">
+        <h3>Hızlı Ön Rezervasyon</h3>
+        <form id="bookingForm" class="booking-form">
+          <input type="text" id="visitorName" placeholder="Adınız Soyadınız" required />
+          <input type="email" id="visitorEmail" placeholder="E-posta Adresiniz" required />
+          <select id="ticketType">
+            <option value="Yetişkin (₺250)">Yetişkin (₺250)</option>
+            <option value="Öğrenci / Çocuk (₺150)">Öğrenci / Çocuk (₺150)</option>
+            <option value="Aile Paketi (₺650)">Aile Paketi (₺650)</option>
+          </select>
+          <input type="date" id="visitDate" required />
+          <button type="submit" class="btn btn-primary">Rezervasyon Talebi Gönder</button>
+        </form>
+        <p id="bookingStatus" class="status-msg" role="status"></p>
+      </div>
+    </div>
+  </section>
+
+  <footer id="iletisim" class="footer">
+    <div class="container footer-inner">
+      <div>
+        <h3>🌿 DoğaPark Hayvanat Bahçesi</h3>
+        <p>Doğa Caddesi No: 42, Yeşilvadi</p>
+        <p>E-posta: bilgi@dogaparkzoo.example • Tel: +90 (212) 555 01 90</p>
+      </div>
+      <p class="copyright">© 2026 DoğaPark Hayvanat Bahçesi. Tüm hakları saklıdır.</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
